@@ -1,0 +1,30 @@
+[gd_scene load_steps=4 format=3 uid="uid://cc3lxd2vatb3t"]
+
+[ext_resource type="Script" uid="uid://di6kvdpidbkmc" path="res://power/socket.gd" id="1_m65lb"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m65lb"]
+albedo_color = Color(0.3328807, 0.33288068, 0.33288068, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_m65lb"]
+size = Vector3(0.80493164, 0.3852539, 0.7720947)
+
+[node name="FuseSocket" type="Node3D" groups=["sockets"]]
+script = ExtResource("1_m65lb")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+material = SubResource("StandardMaterial3D_m65lb")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGBox3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.018698603, 0.32503834, -0.0001578182)
+operation = 2
+size = Vector3(0.8669143, 0.45410156, 0.85849)
+
+[node name="SnapPoint" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3766098, 0)
+
+[node name="Area3D" type="Area3D" parent="."]
+collision_mask = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.002319336, 0.43162537, -0.038757324)
+shape = SubResource("BoxShape3D_m65lb")

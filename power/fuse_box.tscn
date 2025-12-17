@@ -1,0 +1,53 @@
+[gd_scene load_steps=3 format=3 uid="uid://dcqgxn6klnxmv"]
+
+[ext_resource type="Script" uid="uid://boxkpohctg4uy" path="res://power/fuse_box.gd" id="1_w2ebg"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_w2ebg"]
+size = Vector3(0.6772461, 0.66082764, 1.2206421)
+
+[node name="FuseBox" type="Node3D"]
+script = ExtResource("1_w2ebg")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0.9807155, 0)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGBox3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23355675, 0.011230469)
+operation = 2
+size = Vector3(0.5, 0.2578125, 1.2041016)
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="CSGBox3D"]
+transform = Transform3D(-2.1855694e-08, -1, 0, 0.5, -4.371139e-08, 0, 0, 0, 1, 0.4553181, 0, 0)
+radius = 0.158
+height = 0.2
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="CSGBox3D/CSGCylinder3D3"]
+operation = 2
+radius = 0.111
+height = 0.2
+
+[node name="CSGCylinder3D4" type="CSGCylinder3D" parent="CSGBox3D"]
+transform = Transform3D(-2.1855694e-08, -1, 0, 0.5, -4.371139e-08, 0, 0, 0, 1, -0.45158923, 0, 0)
+radius = 0.158
+height = 0.2
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="CSGBox3D/CSGCylinder3D4"]
+operation = 2
+radius = 0.111
+height = 0.2
+
+[node name="FusePoint" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4554666, 0)
+
+[node name="CableInPoint" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4554666, 0)
+
+[node name="CableOutPoint" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4554666, 0)
+
+[node name="FuseCollider" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4565556, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FuseCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00024414063, -0.029754639, -0.0059509277)
+shape = SubResource("BoxShape3D_w2ebg")

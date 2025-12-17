@@ -1,0 +1,32 @@
+[gd_scene load_steps=5 format=3 uid="uid://dx37ex7wo83u5"]
+
+[ext_resource type="Script" uid="uid://d33j16qxijd3y" path="res://power/connector.gd" id="1_fuph0"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_qe2ls"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fuph0"]
+albedo_color = Color(1.0107458e-06, 0.55943316, 0.55948675, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_b1g27"]
+
+[node name="Fuse" type="RigidBody3D" groups=["grabbable", "interactable"]]
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("1_fuph0")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
+replication_config = SubResource("SceneReplicationConfig_qe2ls")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+size = Vector3(0.3, 0.3, 0.3)
+material = SubResource("StandardMaterial3D_fuph0")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)
+shape = SubResource("BoxShape3D_b1g27")

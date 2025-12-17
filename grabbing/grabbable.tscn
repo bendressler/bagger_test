@@ -1,0 +1,29 @@
+[gd_scene load_steps=4 format=3 uid="uid://k0lycnfwrcwi"]
+
+[ext_resource type="Script" uid="uid://bmeq358k7wvjk" path="res://grabbing/grabbable.gd" id="1_rq00a"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_t60gv"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_rq00a"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+
+[node name="Grabbable" type="RigidBody3D" groups=["grabbable", "interactable"]]
+collision_layer = 2
+collision_mask = 3
+mass = 0.001
+script = ExtResource("1_rq00a")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+size = Vector3(0.5, 0.5, 0.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_t60gv")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
+replication_config = SubResource("SceneReplicationConfig_rq00a")

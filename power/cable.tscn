@@ -1,0 +1,33 @@
+[gd_scene load_steps=5 format=3 uid="uid://d1gj6sljmxy76"]
+
+[ext_resource type="Script" uid="uid://ifqerbilefll" path="res://power/cable.gd" id="1_m4db4"]
+[ext_resource type="PackedScene" uid="uid://dx37ex7wo83u5" path="res://power/fuse.tscn" id="1_wg8ip"]
+[ext_resource type="Script" uid="uid://c3c78n8vbia7a" path="res://power/plug.gd" id="3_ih0t0"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wfxxw"]
+cull_mode = 2
+shading_mode = 0
+
+[node name="Cable" type="Node3D"]
+script = ExtResource("1_m4db4")
+max_length = 10.0
+width = 0.1
+static_only_ground_clamp = false
+
+[node name="Plug_A" parent="." instance=ExtResource("1_wg8ip")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5677359, 0, 0)
+script = ExtResource("3_ih0t0")
+plug_id = "a"
+connector_type = &"plug"
+
+[node name="Plug_B" parent="." instance=ExtResource("1_wg8ip")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5221174, 0, 0)
+script = ExtResource("3_ih0t0")
+plug_id = "b"
+connector_type = &"plug"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_wfxxw")
+skeleton = NodePath("")
+
+[editable path="Plug_B"]
